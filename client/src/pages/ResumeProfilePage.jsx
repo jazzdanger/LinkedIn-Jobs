@@ -91,7 +91,7 @@ export default function ResumeProfilePage() {
       await refreshMe();
       pushToast({
         tone: 'emerald',
-        title: 'Resume Saved to MongoDB',
+        title: 'Resume Saved',
         message: `${res.user.resume?.parsedSkills?.length || 0} skills detected & jobs re-scored.`
       });
     } catch (err) {
@@ -366,7 +366,7 @@ export default function ResumeProfilePage() {
                 rows={11}
                 value={resumeText}
                 onChange={(e) => setResumeText(e.target.value)}
-                placeholder="Paste or type your resume content, then click Save Resume to MongoDB..."
+                placeholder="Paste or type your resume content, then click Save Resume..."
                 className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-3.5 text-xs font-mono leading-relaxed text-slate-800 focus:bg-white focus:border-linkedin-blue focus:outline-none"
               />
             </div>
@@ -386,7 +386,7 @@ export default function ResumeProfilePage() {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-linkedin-blue transition disabled:opacity-60"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                {savingResume ? 'Saving...' : 'Save Resume to MongoDB'}
+                {savingResume ? 'Saving...' : 'Save Resume'}
               </button>
             </div>
 
