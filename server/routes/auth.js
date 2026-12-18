@@ -7,6 +7,7 @@ const Application = require('../models/Application');
 const Notification = require('../models/Notification');
 const Resume = require('../models/Resume');
 const { signToken, resolveUser } = require('../middleware/auth');
+const { isServerless } = require('../config/db');
 
 const router = express.Router();
 
@@ -145,7 +146,7 @@ router.get('/config', (_req, res) => {
   res.json({
     googleEnabled: Boolean(googleClientId),
     googleClientId,
-    sseSupported: !process.env.VERCEL
+    sseSupported: !isServerless
   });
 });
 

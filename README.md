@@ -51,15 +51,15 @@ Create your account directly in the UI, sign in with email/password, or enable *
    *(The React client also reads `GOOGLE_CLIENT_ID` automatically from `/api/auth/config` if only `server/.env` is set.)*
 4. Restart the dev server (`npm run dev`).
 
-## Deploying to Vercel
-This repository is configured for single-project Vercel deployment (`client/dist` static frontend + `api/index.js` Serverless Express API via `vercel.json`):
+## Deploying to Netlify
+This repository is configured for single-site **Netlify** deployment (`client/dist` static frontend + `netlify/functions/api.js` Express serverless function via [netlify.toml](file:///e:/MERN/Full%20Stack/FSD_ETE/netlify.toml)):
 
-1. **Create a MongoDB Atlas database** (free M0 cluster), allow network access (`0.0.0.0/0` for Vercel serverless IPs), and copy your connection string (`mongodb+srv://...`).
-2. **Push this project to GitHub** (`.gitignore` already excludes `.env`, `node_modules`, and `dist`).
-3. **Import the repo in Vercel** ([vercel.com/new](https://vercel.com/new)):
-   - Leave Root Directory as `./` (Vercel auto-uses `vercel.json`).
-   - Add **Environment Variables** in Vercel Project Settings:
-     - `MONGODB_URI` = your MongoDB Atlas URI
+1. **Create a Cloud MongoDB Database (MongoDB Atlas)** (free M0 cluster), allow network access (`0.0.0.0/0` for Netlify Functions), and copy your connection string (`mongodb+srv://...`).
+2. **Push this project to GitHub** (`.gitignore` excludes `.env`, `node_modules`, and `dist`).
+3. **Import the repo in Netlify** ([app.netlify.com](https://app.netlify.com)):
+   - Netlify reads `netlify.toml` automatically (`npm install --prefix client && npm run build --prefix client`, publish directory `client/dist`, functions directory `netlify/functions`).
+   - Under **Site configuration → Environment variables**, add:
+     - `MONGODB_URI` = your MongoDB Atlas connection string
      - `JWT_SECRET` = a strong random secret string
      - `GOOGLE_CLIENT_ID` = your Google OAuth Web Client ID *(optional)*
-4. **Deploy**, then add your live `https://<your-app>.vercel.app` URL under **Authorized JavaScript origins** in Google Cloud Console if using Google Sign-In.
+4. **Deploy**, then add your live `https://<your-site>.netlify.app` URL under **Authorized JavaScript origins** in Google Cloud Console if using Google Sign-In.

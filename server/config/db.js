@@ -1,5 +1,9 @@
 const mongoose = require('mongoose');
 
+const isServerless = Boolean(
+  process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.VERCEL
+);
+
 let cached = global.__mongooseCache;
 if (!cached) {
   cached = global.__mongooseCache = { conn: null, promise: null };
@@ -12,10 +16,10 @@ async function connectDB() {
 
   const uri =
     process.env.MONGODB_URI ||
-    (process.env.VERCEL ? '' : 'mongodb://127.0.0.1:27017/linkedin_jobs_ux');
+    (isServerless ? '' : 'mongodb://127.0.0.1:27017/linkedin_jobs_ux');
 
   if (!uri) {
-    throw new Error('MONGODB_URI environment variable is required when running on Vercel.');
+    throw new Error('MONGODB_URI environment variable is required when running on Netlify.');
   }
 
   if (!cached.promise) {
@@ -39,3 +43,4 @@ async function connectDB() {
 }
 
 module.exports = connectDB;
+module.exports.isServerless = isServerless;

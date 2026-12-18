@@ -3,6 +3,7 @@ const Job = require('../models/Job');
 const Application = require('../models/Application');
 const Notification = require('../models/Notification');
 const { resolveUser } = require('../middleware/auth');
+const { isServerless } = require('../config/db');
 const { evaluateCandidateJobFit, computeTotalExperienceYears } = require('../services/aiRecommendationEngine');
 const { addClient, sendEventToUser } = require('../services/sseManager');
 
@@ -104,7 +105,7 @@ function buildAutofilledAnswers(user, job, existingAnswers = {}) {
 
 // Live SSE stream for instant status pipeline updates
 router.get('/stream', resolveUser, (req, res) => {
-  if (process.env.VERCEL) {
+  if (isServerless) {
     return res.status(204).end();
   }
   res.setHeader('Content-Type', 'text/event-stream');

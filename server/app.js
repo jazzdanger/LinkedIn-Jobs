@@ -6,6 +6,7 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 
 const connectDB = require('./config/db');
+const { isServerless } = connectDB;
 const { ensureSeeded } = require('./seed/seedData');
 
 const authRoutes = require('./routes/auth');
@@ -28,13 +29,14 @@ const allowedOrigins = [
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',').map((s) => s.trim()) : []),
-  ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : [])
+  ...(process.env.URL ? [process.env.URL] : []),
+  ...(process.env.DEPLOY_PRIME_URL ? [process.env.DEPLOY_PRIME_URL] : [])
 ].filter(Boolean);
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+      if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.netlify.app')) {
         return callback(null, true);
       }
       return callback(null, true);
@@ -44,7 +46,7 @@ app.use(
 );
 
 app.use(express.json({ limit: '2mb' }));
-app.use(morgan(process.env.VERCEL ? 'tiny' : 'dev'));
+app.use(morgan(isServerless ? 'tiny' : 'dev'));
 
 app.get('/api/health', async (_req, res) => {
   try {
